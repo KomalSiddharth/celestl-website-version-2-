@@ -1,0 +1,56 @@
+"""Case studies. Replace the TODO values with real numbers before publishing them widely.
+Leave a field as "" to hide it."""
+
+CASES = [
+ dict(slug="lead-workflow-automation", img="case-automation.jpg",
+  img_alt="Illustration of leads being tagged and routed into a CRM table",
+  tag="Automation · Workflows", card_title="AI lead routing for a service business",
+  title="How we automated lead management and CRM updates for a service business",
+  seo_title="AI Lead Routing & CRM Automation Case Study (n8n + OpenAI) | Celestl",
+  desc="How Celestl automated lead tagging, routing and CRM updates for a service business with an n8n and OpenAI workflow. Approach, build and results.",
+  intro="A service business was sorting every lead by hand. We built an AI workflow that reads, tags and routes each one, and keeps the CRM up to date without anyone touching it.",
+  problem="Every new lead was read, sorted and typed into the CRM by hand, so replies were slow and some leads were never logged.",
+  built="An n8n + OpenAI workflow that reads each lead, tags it by intent, routes it to the right person and updates the CRM.",
+  metric=("Hours saved", "every week on manual lead handling"),   # TODO: e.g. ("~8 hrs/week", "saved on manual lead handling")
+  facts=[("Industry", "Service business"), ("Service", "AI workflow automation"), ("Stack", "n8n, OpenAI, CRM API"), ("Timeline", "")],  # TODO timeline e.g. "9 days"
+  challenge=["Every enquiry, whether it came from the website form, email or a message, went through the same manual routine. Someone read it, decided how serious it was, forwarded it to the right person and then typed the details into the CRM.",
+             "It worked while volume was low. As enquiries grew, replies got slower, good leads went cold while they waited, and some were never logged at all. The team was spending its best hours on sorting instead of selling."],
+  approach=[("Map the real process.", "We sat with the team and wrote down every step a lead goes through, including the judgement calls people made without noticing."),
+            ("Turn judgement into rules.", "We defined what makes a lead hot, warm or not a fit, using past enquiries as examples."),
+            ("Build and test on real leads.", "The workflow ran alongside the team for a short period so we could compare its decisions with theirs."),
+            ("Hand over.", "Once the tags matched, the manual routine was switched off and the team was shown how to adjust the rules themselves.")],
+  built_list=["Reads every incoming lead and pulls out name, need, budget and urgency.", "Tags it by intent, so hot leads are obvious at a glance.", "Routes it to the right person and notifies them straight away.", "Creates or updates the CRM record, with the original message attached.", "Flags anything unclear for a human instead of guessing."],
+  results=[("Hours saved", "every week on manual lead handling"), ("Faster replies", "leads hear back while still interested"), ("Clean CRM", "every lead logged without manual entry")],  # TODO real numbers
+  results_note="The team still makes the call on every deal. What changed is that nobody sorts, forwards or copy-pastes any more, and the CRM can finally be trusted.",
+  quote=None,  # TODO: ("Quote text", "Name, Role, Company") once the client agrees
+  fit="If your team reads and sorts enquiries by hand, replies depend on who is free, or your CRM is always a little out of date, this kind of workflow usually pays for itself quickly. It works with the tools you already use.",
+  related_workflow="/workflows/ai-lead-routing-n8n-openai", service="/services/ai-automation",
+  faqs=[("Which CRMs can this work with?", "Most modern CRMs with an API, including HubSpot, Zoho, Pipedrive and Salesforce, as well as simpler setups like Airtable or Google Sheets."),
+        ("Does the AI make the final decision on a lead?", "No. It sorts, tags and routes. Your team decides what to do with each lead, and anything unclear is sent to a person."),
+        ("How long does a build like this take?", "A single lead workflow is usually live in 5 to 10 days. You get an exact timeline with your fixed quote after the first call.")]),
+ dict(slug="ai-support-agent", img="case-support.jpg",
+  img_alt="Illustration of an AI chat reply linked to a product document",
+  tag="AI agent · Support", card_title="AI support agent trained on product docs",
+  title="How we built an AI support agent that answers from product docs",
+  seo_title="AI Support Agent Trained on Product Docs (RAG) Case Study | Celestl",
+  desc="How Celestl built an AI customer support agent that answers common questions from product documentation and hands over to a human when unsure.",
+  intro="A support team kept answering the same questions, even though the answers were already in the docs. We built an AI agent that answers from the documentation and hands over to a human when it isn't sure.",
+  problem="The support team kept answering the same questions, even though the answers were already in the docs.",
+  built="A retrieval-based AI agent that answers from the documentation, cites the source and escalates when unsure.",
+  metric=("Instant answers", "common questions resolved before a human steps in"),  # TODO e.g. ("~60%", "of questions answered without a human")
+  facts=[("Industry", "Software product"), ("Service", "AI support agent"), ("Stack", "OpenAI, vector search, Python"), ("Timeline", "")],
+  challenge=["Customers asked the same handful of questions every day: setup steps, limits, billing and troubleshooting. Every answer existed somewhere in the documentation, but customers didn't search it and agents spent hours copy-pasting.",
+             "The team wanted faster answers without risking a bot that confidently makes things up."],
+  approach=[("Collect the source of truth.", "We gathered docs, help articles and past support replies, and cleaned out outdated pages."),
+            ("Build retrieval first.", "The agent looks up the most relevant passages before it answers, so replies are grounded in real docs."),
+            ("Teach it to say 'I'm not sure'.", "Low-confidence questions are handed to a human with the conversation attached."),
+            ("Test on real tickets.", "We replayed past tickets and checked answers before going live.")],
+  built_list=["An AI agent that answers from the product documentation.", "Source links in replies, so customers can read more.", "Automatic handover to a human when confidence is low.", "Conversation logs to find gaps in the docs."],
+  results=[("Instant answers", "for the most common questions"), ("Less repetition", "agents focus on real problems"), ("Safer AI", "unclear questions go to a human")],
+  results_note="The agent handles the repetitive questions, and the team spends its time on the issues that need a person.",
+  quote=None, fit="If your team answers the same questions every day and the answers already exist in your docs, an AI support agent is usually the fastest win.",
+  related_workflow="", service="/services/ai-agents",
+  faqs=[("Will the agent make up answers?", "It is built to answer only from your documentation and to hand over to a human when it can't find a confident answer."),
+        ("Where can the agent live?", "On your website, inside your app, in WhatsApp, or inside tools like Slack and Intercom."),
+        ("What happens when our docs change?", "The agent re-reads updated docs, so answers stay current without retraining from scratch.")]),
+]
