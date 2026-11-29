@@ -1,0 +1,32 @@
+# Celestl
+
+> Celestl (celestl.in) is a founder-led technology studio in India, founded by Komal Siddharth. It builds AI automations and AI agents (n8n, OpenAI, WhatsApp, CRM integrations), SaaS MVPs, custom software (internal tools, client portals, custom CRMs) and business websites for founders, agencies and growing businesses in India and abroad. It also works as a white-label development partner for agencies. Projects are fixed-price, and clients own the code.
+
+## Services
+- [AI automation & agents](https://www.celestl.in/services/ai-automation): lead routing, CRM sync, WhatsApp follow-ups, reporting
+- [AI agents & chatbots](https://www.celestl.in/services/ai-agents): support agents, WhatsApp bots, internal copilots
+- [SaaS & MVP development](https://www.celestl.in/services/mvp-development): MVPs launched in 4 to 8 weeks
+- [Custom software](https://www.celestl.in/services/custom-software): internal tools, client portals, custom CRMs, integrations
+- [Website development](https://www.celestl.in/services/website-development): fast, SEO-ready business websites
+- [White-label development for agencies](https://www.celestl.in/white-label): under the agency's brand and NDA
+- [Pricing](https://www.celestl.in/pricing): fixed quote after a 15-minute call
+
+## Company
+- [About Komal Siddharth and Celestl](https://www.celestl.in/about)
+- [Case studies](https://www.celestl.in/case-studies)
+- Contact: komal@celestl.in, or book a call at https://www.celestl.in/#book
+
+## Guides
+- [White-Label Development for Agencies in India: Pricing Models, Margins and NDA](https://www.celestl.in/blog/white-label-development-agencies-india): How to price, protect and run white-label development so your agency earns a healthy margin without hiring developers.
+- [AI Automation for CA Firms in India: WhatsApp Document Collection, GST Reminders and a Client Portal](https://www.celestl.in/blog/ai-automation-ca-firms-india): The workflows that save a CA firm the most hours during filing season, and how to set them up safely.
+- [WhatsApp AI Agent for Real Estate in India: Auto-Reply 99acres and MagicBricks Leads (Setup Cost 2026)](https://www.celestl.in/blog/whatsapp-ai-agent-real-estate-india): Reply to every portal lead in seconds, qualify it on WhatsApp and book the site visit before your competitor calls back.
+- [Hire an n8n Developer or Agency in India (2026): Cost, Timeline and What to Check](https://www.celestl.in/blog/hire-n8n-developer-india): Costs, timelines and the questions that separate a reliable n8n developer from someone who copies templates.
+- [WhatsApp Lead Follow-Up Automation with n8n: Step-by-Step Guide](https://www.celestl.in/blog/whatsapp-lead-follow-up-automation-n8n): Instant first reply, polite follow-ups that stop the moment a lead replies, and a full log in your CRM.
+- [WhatsApp Appointment Automation for Clinics in India: Setup and Real Monthly Cost](https://www.celestl.in/blog/whatsapp-appointment-automation-clinics-india): Booking, reminders and patient FAQs on WhatsApp, with a clear breakdown of setup and monthly costs.
+- [Custom CRM for Coaching Institutes in India: Admission Workflow, Fee Reminders and Pricing](https://www.celestl.in/blog/custom-crm-coaching-institutes-india): From enquiry to admission to fee collection in one system, and when building your own beats buying.
+- [Custom Client Portal Development in India: Cost, Features and Timeline](https://www.celestl.in/blog/client-portal-development-cost-india): Costs by feature, realistic timelines and how to launch a lean first version clients actually use.
+- [n8n vs Zapier vs Make for Indian Small Businesses (2026)](https://www.celestl.in/blog/n8n-vs-zapier-vs-make-india): Which automation tool fits an Indian small business, based on cost model, Indian tools, AI and who will maintain it.
+- [SaaS MVP Development in India on a Fixed Budget: A Guide for Non-Technical Founders](https://www.celestl.in/blog/saas-mvp-development-india-fixed-budget): How to scope, budget and buy an MVP build without blowing your savings or losing control of your code.
+
+## Workflow library
+- [AI Lead Routing Workflow with n8n and OpenAI: Score, Tag and Assign Every Lead](https://www.celestl.in/workflows/ai-lead-routing-n8n-openai): Reads every new lead, scores intent with OpenAI, updates the CRM and pings the right person in seconds.

@@ -1,8 +1,8 @@
 // Analytics. Paste your IDs below, commit, and they load on every page.
 //  - Google Analytics 4: analytics.google.com -> Admin -> Data streams -> Web -> Measurement ID (G-XXXXXXXXXX)
 //  - Microsoft Clarity (free heatmaps + recordings): clarity.microsoft.com -> Settings -> Project ID
-var GA_ID = '';       // e.g. 'G-AB12CD34EF'
-var CLARITY_ID = '';  // e.g. 'q1w2e3r4t5'
+var GA_ID = 'G-C3L45W11M2';
+var CLARITY_ID = 'zled8s6lst';
 
 window.celestlLoadAnalytics = function () {
   if (window.__celestlAnalytics) return; window.__celestlAnalytics = true;

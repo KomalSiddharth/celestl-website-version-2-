@@ -3,7 +3,7 @@
   // ---- SETTINGS -----------------------------------------------------------
   // Form backend: create a free access key at https://web3forms.com (2 minutes, uses komal@celestl.in)
   // and paste it below. Until then, the form opens the visitor's email app instead.
-  var WEB3FORMS_KEY = '';
+  var WEB3FORMS_KEY = '951cb7b5-3b0c-4ea6-9d99-b088cb1ad3b0';
   // -------------------------------------------------------------------------
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -9,6 +9,7 @@ from icons import icon
 from widgets import flow_card, feed
 from data import FAQS
 from legal import build_legal
+from whitelabel import build_white_label
 import datetime
 
 def nice_date(d): return datetime.date.fromisoformat(d).strftime("%b %d, %Y")
@@ -152,16 +153,62 @@ def workflows():
                "publisher": {"@id": SITE + "/#org"}, "image": SITE + "/assets/og-image.png", "mainEntityOfPage": url(f"/workflows/{w['slug']}"), "proficiencyLevel": w["difficulty"]}
         page(f"/workflows/{w['slug']}", w["seo_title"], w["desc"], body, [crumbs_schema(cr2), art, faq_schema(w["faqs"])], active="/workflows", og_type="article", priority="0.8")
 
+def _toc(body):
+    import re
+    items = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    return "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in items)
+
 def blog():
-    # Empty until real SEO articles are ready. Add posts in tools/blog.py and restore the listing.
+    import re
     cr = [("Home", "/"), ("Blog", "/blog")]
-    body = hero(cr, "Blog", 'Notes from <span class="grad">the build.</span>', "Practical guides on AI automation, custom software, MVPs and websites are on the way.") + f'''
-<section class="sec"><div class="wrap narrow" style="text-align:center">
-<div class="card" style="align-items:center;padding:48px 32px"><div class="icon-box">{icon("edit")}</div><h3>First articles coming soon</h3>
-<p>Meanwhile, browse real automations in the <a href="/workflows">workflow library</a>, or read founder notes on Substack.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px"><a class="btn btn-primary" href="/workflows">Workflow library</a><a class="btn btn-ghost" href="{SUBSTACK}">Founder notes on Substack</a></div></div>
+    tags = []
+    for p in POSTS:
+        if p["tag"] not in tags: tags.append(p["tag"])
+    filt = '<div class="filters" id="wf-filters"><button class="active" data-f="all">All</button>' + "".join(f'<button data-f="{esc(t)}">{esc(t)}</button>' for t in tags) + "</div>"
+    cards = "\n".join(f'''<a class="card post-card" href="/blog/{p['slug']}" data-cat="{esc(p['tag'])}"><img src="/assets/blog/{p['slug']}.png" alt="" width="1200" height="630" loading="lazy">
+<div class="pc-body"><span class="tag warm">{esc(p['tag'])} · {esc(p['read'])} read</span><h3>{esc(p['title'])}</h3><p>{esc(p['summary'])}</p>
+<div class="bottom"><span class="link-arrow">Read the guide</span></div></div></a>''' for p in POSTS)
+    body = hero(cr, "Blog", 'Practical guides for <span class="grad">building with AI.</span>', "Costs, workflows and decisions for automation, custom software, SaaS MVPs and white-label development, written from real project experience.") + f'''
+<section class="sec"><div class="wrap">{filt}<div class="grid g3" id="wf-grid">{cards}</div>
+<div class="cta-band"><div><h3>Founder notes live on Substack.</h3><p>Honest notes on building a tech studio, straight from Komal.</p></div><a class="btn btn-primary" href="{SUBSTACK}">Read on Substack</a></div>
 </div></section>'''
-    page("/blog", "Blog | Celestl", "Guides on AI automation, custom software, SaaS MVPs and websites from Celestl.", body, [crumbs_schema(cr)], active="/blog", noindex=True, sitemap=False)
+    blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Celestl Blog", "url": url("/blog"), "publisher": {"@id": SITE + "/#org"},
+               "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": url(f"/blog/{p['slug']}"), "datePublished": p["date"]} for p in POSTS]}
+    page("/blog", "Blog: AI Automation, Custom Software & MVP Guides for Indian Businesses | Celestl",
+         "Practical guides on AI automation, WhatsApp workflows, n8n, custom CRMs, client portals, SaaS MVPs and white-label development, with real costs for Indian businesses.",
+         body, [crumbs_schema(cr), blog_ld], active="/blog", priority="0.8")
+    for p in POSTS:
+        cr2 = cr + [(p["tag"], f"/blog/{p['slug']}")]
+        same = [o for o in POSTS if o["slug"] != p["slug"] and o["pillar"][1] == p["pillar"][1]]
+        other = [o for o in POSTS if o["slug"] != p["slug"] and o not in same]
+        rel = (same + other)[:3]
+        oc = "".join(f'<a class="card post-card" href="/blog/{o["slug"]}"><img src="/assets/blog/{o["slug"]}.png" alt="" width="1200" height="630" loading="lazy"><div class="pc-body"><span class="tag warm">{esc(o["tag"])}</span><h3>{esc(o["title"])}</h3><span class="link-arrow">Read</span></div></a>' for o in rel)
+        hero_img = p.get("hero") or f"assets/blog/{p['slug']}.png"
+        faqs = (f'<h2 id="faq">Frequently asked questions</h2>' + faq_html(p["faqs"])) if p["faqs"] else ""
+        body = f'''<section class="page-hero"><div class="wrap narrow">{crumbs_html(cr2)}<span class="tag warm">{esc(p["tag"])}</span>
+<h1 style="margin-top:14px">{esc(p["title"])}</h1><p class="lead">{esc(p["summary"])}</p>
+<div class="byline"><img src="/assets/komal-siddharth.png" alt="" width="42" height="42"><div><b>Komal Siddharth</b>Founder, Celestl · <time datetime="{p["date"]}">{nice_date(p["date"])}</time> · {esc(p["read"])} read</div></div></div></section>
+<section class="sec" style="padding-top:48px"><div class="wrap post-grid">
+<article>
+<img class="post-hero" src="/{hero_img}" alt="{esc(p["title"])}" width="1200" height="630">
+<div class="prose">{p["body"]}</div>
+<div class="prose">{faqs}</div>
+<div class="author-box"><img src="/assets/komal-siddharth.png" alt="Komal Siddharth" width="64" height="64" loading="lazy"><div><b>Written by Komal Siddharth</b><p>Founder of Celestl, a founder-led studio building AI automations, custom software, SaaS MVPs and websites for businesses in India and abroad. <a href="/about">More about Komal</a></p></div></div>
+{cta_band("Want this built for your business?", "15-minute call with Komal. Clear scope and a fixed quote within 48 hours.")}
+</article>
+<aside class="sticky post-side"><div class="card toc-card"><span class="tag">In this guide</span><ol>{_toc(p["body"])}{'<li><a href="#faq">FAQ</a></li>' if p["faqs"] else ""}</ol></div>
+<a class="card" href="{p["pillar"][1]}"><span class="tag">Related service</span><b>{esc(p["pillar"][0])}</b><span class="link-arrow">Explore</span></a>
+<a class="btn btn-primary" href="/#book" data-track="book_call_blog">Book a 15-min call</a></aside>
+</div></section>
+<section class="sec sec-alt"><div class="wrap"><div class="sec-head"><h2 class="h2" style="font-size:30px">Keep reading</h2></div><div class="grid g3">{oc}</div></div></section>'''
+        art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+               "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "en-IN",
+               "author": {"@type": "Person", "@id": SITE + "/#komal", "name": "Komal Siddharth", "url": SITE + "/about"},
+               "publisher": {"@id": SITE + "/#org"}, "image": SITE + "/" + hero_img, "mainEntityOfPage": url(f"/blog/{p['slug']}"),
+               "about": {"@type": "Service", "name": p["pillar"][0], "url": url(p["pillar"][1])}}
+        page(f"/blog/{p['slug']}", p["seo_title"], p["desc"], body,
+             [crumbs_schema(cr2), art, faq_schema(p["faqs"]) if p["faqs"] else None],
+             active="/blog", og_type="article", priority="0.7", og_image=f"{SITE}/assets/blog/{p['slug']}.png")
 
 def pricing():
     cr = [("Home", "/"), ("Pricing", "/pricing")]
@@ -231,43 +278,6 @@ def legal():
         body = hero(cr, "Legal", h, upd) + f'<section class="sec" style="padding-top:56px"><div class="wrap narrow"><div class="prose">{content}</div></div></section>'
         page(path, t, d, body, [crumbs_schema(cr)], priority="0.3")
 
-def white_label():
-    cr = [("Home", "/"), ("White-label", "/white-label")]
-    faqs = [("Will my client know you built it?", "No, unless you want them to. We work under your brand and NDA, never contact your client directly without your permission, and never list your client's work publicly."),
-            ("Do you talk to our clients?", "Only if you want us to. Some agencies bring us into calls as 'our tech lead'; others keep all communication through them. Both work."),
-            ("How is white-label work priced?", "Fixed price per project, agreed before work starts, so you can add your margin with confidence. Regular partners can also book monthly development capacity."),
-            ("Who owns the code?", "On full payment, ownership transfers to you or your client, whichever you choose. We keep nothing back."),
-            ("How do we communicate?", "A shared Slack or WhatsApp group, a project board and regular demo videos you can forward to your client."),
-            ("Can you help us scope and quote client projects?", "Yes. Send us the brief and we'll help you scope it and give you a fixed cost, usually within 48 hours, before you quote your client.")]
-    who = [("megaphone", "Marketing & growth agencies", "Offer automation, AI agents, landing pages and websites to your clients without hiring developers."),
-           ("palette", "Design & web agencies", "Hand off complex builds, web apps and integrations you don't want to do in-house."),
-           ("briefcase", "Consultants & fractional CXOs", "Deliver the tech your recommendations need: CRMs, dashboards and automations."),
-           ("code", "Software agencies at capacity", "Overflow capacity for automation, MVPs and AI features when your team is fully booked.")]
-    what = ["AI automations and agents (n8n, OpenAI, custom)", "SaaS MVPs and web apps", "Custom software, dashboards and portals", "Business websites and landing pages", "Integrations, APIs and AI features"]
-    how = [("Brief", "Send the client brief. We ask the right technical questions."),
-           ("Fixed cost in 48 hrs", "You get our scope and cost, then add your margin and quote your client."),
-           ("Build under your brand", "Demos, docs and videos are unbranded or carry your brand."),
-           ("Handover", "We deliver to you or your client, with documentation and support.")]
-    who_html = "".join(f'<div class="card"><div class="icon-box">{icon(i)}</div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, t, d in who)
-    how_html = "".join(f'<div class="pstep"><span class="when">Step {k+1}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for k, (t, d) in enumerate(how))
-    body = hero(cr, "White-label for agencies", 'Your behind-the-scenes <span class="grad">development team.</span>',
-                "Sell automation, AI agents, software and websites to your clients under your own brand. We build it, you own the relationship.",
-                f'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn btn-primary" href="/#book" data-track="book_call_whitelabel">Book a partner call</a><a class="btn btn-ghost" href="/#brief">Send a client brief</a></div>') + f'''
-<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Who it's for</span><h2 class="h2">Built for agencies and consultants.</h2></div>
-<div class="grid g4">{who_html}</div></div></section>
-<section class="sec sec-alt"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px">
-<div class="sec-head" style="margin:0"><span class="eyebrow">What we deliver</span><h2 class="h2">Everything your clients ask for that you don't build in-house.</h2><ul class="ticks" style="font-size:16px">{"".join(f"<li>{esc(w)}</li>" for w in what)}</ul></div>
-<div class="sec-head" style="margin:0"><span class="eyebrow">Our promise</span><h2 class="h2">Your client, your brand.</h2><ul class="ticks" style="font-size:16px"><li>NDA signed before you share anything</li><li>No direct client contact without your permission</li><li>Your work never shown in our portfolio</li><li>Fixed partner pricing, so your margin is protected</li><li>Unbranded demos, docs and videos</li></ul></div>
-</div></section>
-<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">How it works</span><h2 class="h2">From client brief to handover.</h2></div><div class="process">{how_html}</div></div></section>
-<section class="sec sec-alt"><div class="wrap narrow"><h2 class="h2" style="font-size:30px;margin-bottom:16px">Partner questions</h2>{faq_html(faqs)}
-{cta_band("Have a client project right now?", "Send the brief and get a fixed cost within 48 hours.", "Book a partner call")}</div></section>'''
-    svc = {"@context": "https://schema.org", "@type": "Service", "name": "White-label development for agencies", "serviceType": "White-label software and automation development",
-           "provider": {"@id": SITE + "/#org"}, "areaServed": "Worldwide", "url": url("/white-label"), "audience": {"@type": "BusinessAudience", "audienceType": "Agencies and consultants"}}
-    page("/white-label", "White-Label Development for Agencies: Automation, Software & Websites | Celestl",
-         "Celestl is the white-label development partner for agencies and consultants: AI automation, SaaS MVPs, custom software and websites, under your brand and NDA, at fixed partner prices.",
-         body, [crumbs_schema(cr), svc, faq_schema(faqs)], priority="0.8")
-
 def notfound():
     body = f'''<section class="page-hero" style="min-height:60vh;display:flex;align-items:center"><div class="wrap" style="text-align:center">
 <span class="eyebrow">404</span><h1 style="margin-top:14px">This page took a wrong turn.</h1>
@@ -276,4 +286,4 @@ def notfound():
     page("/404", "Page not found | Celestl", "This page could not be found.", body, noindex=True, sitemap=False, file="404.html")
 
 def build_all():
-    services(); case_studies(); workflows(); blog(); pricing(); about(); white_label(); build_legal(); notfound()
+    services(); case_studies(); workflows(); blog(); pricing(); about(); build_white_label(); build_legal(); notfound()

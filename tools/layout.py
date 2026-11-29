@@ -9,7 +9,7 @@ CAL = "https://cal.com/komal-siddharth-ott6vg/15min"
 EMAIL = "komal@celestl.in"
 LINKEDIN = "https://www.linkedin.com/in/komal-siddharth-33603925a/"
 X = "https://x.com/komalsiddharth_"
-SUBSTACK = "https://celestl.substack.com"
+SUBSTACK = "https://substack.com/@komalsiddharth"
 TODAY = "2026-11-29"
 PAGES = []  # (path, lastmod, priority) for the sitemap
 
@@ -104,8 +104,9 @@ def footer():
 <div><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a><a href="/terms">Terms</a><button type="button" class="linklike" data-cookie-reset style="margin-left:20px">Cookie settings</button></div></div>
 </div></footer>'''
 
-def page(path, title, desc, body, schemas=(), active="", og_type="website", priority="0.7", noindex=False, sitemap=True, file=None):
+def page(path, title, desc, body, schemas=(), active="", og_type="website", priority="0.7", noindex=False, sitemap=True, file=None, og_image=None):
     canonical = url(path)
+    ogi = og_image or (SITE + "/assets/og-image.png")
     schemas = [s for s in schemas if s]
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
@@ -123,14 +124,14 @@ def page(path, title, desc, body, schemas=(), active="", og_type="website", prio
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE}/assets/og-image.png">
+<meta property="og:image" content="{ogi}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@komalsiddharth_">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/assets/og-image.png">
+<meta name="twitter:image" content="{ogi}">
 <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
 <script>try{{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>

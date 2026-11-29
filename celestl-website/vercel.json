@@ -31,6 +31,51 @@
       "source": "/terms-and-conditions",
       "destination": "/terms",
       "permanent": true
+    },
+    {
+      "source": "/deepdive/ai-products-applications",
+      "destination": "/services/ai-agents",
+      "permanent": true
+    },
+    {
+      "source": "/deepdive/ai-products-applications.html",
+      "destination": "/services/ai-agents",
+      "permanent": true
+    },
+    {
+      "source": "/deepdive/ai-agents-automation",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/deepdive/ai-agents-automation.html",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/deepdive/saas-mvp-development",
+      "destination": "/services/mvp-development",
+      "permanent": true
+    },
+    {
+      "source": "/deepdive/saas-mvp-development.html",
+      "destination": "/services/mvp-development",
+      "permanent": true
+    },
+    {
+      "source": "/deepdive/custom-software-integrations",
+      "destination": "/services/custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/deepdive/custom-software-integrations.html",
+      "destination": "/services/custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/deepdive",
+      "destination": "/services",
+      "permanent": true
     }
   ],
   "headers": [
