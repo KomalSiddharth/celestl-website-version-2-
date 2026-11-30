@@ -50,7 +50,7 @@ def crumbs_html(items):
         else: parts.append(f'<a href="{p}">{esc(n)}</a><span aria-hidden="true">/</span>')
     return '<nav class="crumbs" aria-label="Breadcrumb">' + "".join(parts) + "</nav>"
 
-NAV = [("Services", "/services"), ("Workflows", "/workflows"),
+NAV = [("Home", "/"), ("Services", "/services"), ("Workflows", "/workflows"),
        ("Pricing", "/pricing"), ("About", "/about"), ("Blog", "/blog")]
 
 def header(active=""):
@@ -132,9 +132,8 @@ def page(path, title, desc, body, schemas=(), active="", og_type="website", prio
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{ogi}">
-<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
-<script>try{{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
+<meta name="theme-color" content="#0A0A0B">
+<script>try{{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">

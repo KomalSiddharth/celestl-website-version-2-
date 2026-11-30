@@ -177,4 +177,4 @@ def build():
                faq_schema(HOME_FAQS)]
     page("/", "Celestl | AI Automation, Custom Software, SaaS MVP & Website Development",
          "Celestl is a founder-led studio building AI automations and agents, custom software, SaaS MVPs and fast SEO-ready websites. Fixed quote, fast delivery, you own the code.",
-         body, schemas, priority="1.0")
+         body, schemas, priority="1.0", active="/")
